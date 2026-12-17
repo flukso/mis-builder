@@ -235,7 +235,10 @@ class TestMisReportInstanceDataSources(common.TransactionCase):
         matrix = self.instance._compute_matrix()
 
         account = self.account_in
-        account_name = account.name
+        # display_name, not name: it carries the code when the user may see
+        # account codes (account.group_account_readonly), e.g. accounting
+        # administrators that have the full accounting features.
+        account_name = account.display_name
 
         name = matrix.get_account_name(account.id)
 
